@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Noor Clinic — Book an appointment</title>
+<meta name="description" content="Book, look up and cancel clinic appointments in a single page. A static demo that keeps its data in the browser.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Cpath d='M16 9.5v13M9.5 16h13' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="patient">
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 20c.6-3.7 3.6-6 7.2-6s6.6 2.3 7.2 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><rect x="3.2" y="5" width="17.6" height="11.4" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16.4V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8 9.6 17.4 19 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.6V12l3 1.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.4" y="5.4" width="17.2" height="15" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 10.2h17.2M8.4 3.6v3.6M15.6 3.6v3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.6 21 19.4H3L12 3.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.4v4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.05" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c4.2-4.4 6.4-7.7 6.4-10.4A6.4 6.4 0 0 0 5.6 10.6C5.6 13.3 7.8 16.6 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.4" r="2.3" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<a class="skip-link" href="#book">Skip to the booking form</a>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><svg><use href="#i-cross"/></svg></span>
+      <span class="brand-text">
+        <strong>Al Noor Clinic</strong>
+        <small>Appointments</small>
+      </span>
+    </a>
+
+    <div class="mode-switch" role="group" aria-label="Choose who you are">
+      <button type="button" class="mode-btn is-active" data-mode="patient" aria-pressed="true">
+        <svg class="ico"><use href="#i-user"/></svg><span>Patient</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="reception" aria-pressed="false">
+        <svg class="ico"><use href="#i-desk"/></svg><span>Receptionist</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================ PATIENT ============================ -->
+  <section class="hero" data-panel="patient">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> Open today · 9:00 AM to 5:00 PM</p>
+        <h1>See a doctor <em>without</em> the phone call.</h1>
+        <p class="lede">Pick a specialist, pick a half-hour slot, and you are done. The front desk sees the same booking the moment you make it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#book">Book an appointment</a>
+          <a class="btn btn-ghost btn-lg" href="#mine">Find my appointment</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>Specialists</dt><dd id="stat-doctors">3</dd></div>
+          <div><dt>Slots a day</dt><dd id="stat-slots">16</dd></div>
+          <div><dt>Time to book</dt><dd>30 sec</dd></div>
+        </dl>
+      </div>
+
+      <aside class="glance" aria-label="Today at the clinic">
+        <div class="glance-head">
+          <div>
+            <p class="glance-kicker">Today at the clinic</p>
+            <p class="glance-date" id="glance-date">—</p>
+          </div>
+          <span class="glance-live"><span class="pulse"></span> Live</span>
+        </div>
+        <ul class="glance-list" id="glance-list"></ul>
+        <p class="glance-foot">Next free slot per doctor, from the bookings saved in this browser.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="shell section" data-panel="patient">
+    <div class="patient-grid">
+
+      <div class="card book-card" id="book">
+        <div class="card-head">
+          <h2>Book an appointment</h2>
+          <p>Who you are, who you see, and when. That is all it takes.</p>
+        </div>
+
+        <div id="booking-alert" class="alert-slot" role="status" aria-live="polite"></div>
+
+        <form id="booking-form" novalidate>
+          <fieldset class="step">
+            <legend><span class="step-no">1</span> Your details</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>Full name</span>
+                <input id="p-name" type="text" autocomplete="name" placeholder="Sara Hassan" required>
+              </label>
+              <label class="field">
+                <span>Phone number</span>
+                <input id="p-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend><span class="step-no">2</span> Choose a doctor</legend>
+            <div class="doctor-options" id="doctor-options" role="radiogroup" aria-label="Doctor"></div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend><span class="step-no">3</span> Pick a day and a time</legend>
+            <div class="date-row">
+              <label class="field field--date">
+                <span>Date</span>
+                <input id="p-date" type="date" required>
+              </label>
+              <div class="quick-days" id="quick-days" role="group" aria-label="Quick date">
+                <button type="button" data-offset="0">Today</button>
+                <button type="button" data-offset="1">Tomorrow</button>
+                <button type="button" data-offset="2">In 2 days</button>
+              </div>
+            </div>
+
+            <div class="slot-head">
+              <span class="slot-label">Available times</span>
+              <span class="slot-hint" id="slot-hint">Pick a doctor and a date first</span>
+            </div>
+            <div class="slot-grid" id="slot-grid" role="group" aria-label="Time slot"></div>
+            <p class="legend">
+              <span><i class="dot dot--free"></i>Free</span>
+              <span><i class="dot dot--picked"></i>Selected</span>
+              <span><i class="dot dot--taken"></i>Already booked</span>
+            </p>
+          </fieldset>
+
+          <label class="field">
+            <span>Reason for the visit <em>optional</em></span>
+            <textarea id="p-notes" rows="2" placeholder="Anything the doctor should know before you arrive"></textarea>
+          </label>
+
+          <div class="form-foot">
+            <button class="btn btn-primary btn-lg" type="submit" id="book-btn">Confirm booking</button>
+            <p class="fineprint">Stored in this browser only. This is a demo.</p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="card mine-card" id="mine">
+        <div class="card-head">
+          <h2>My appointments</h2>
+          <p>Enter the phone number you booked with.</p>
+        </div>
+        <form id="lookup-form" class="lookup-form" novalidate>
+          <label class="field">
+            <span>Phone number</span>
+            <input id="lookup-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+          </label>
+          <button class="btn btn-dark" type="submit">Find</button>
+        </form>
+        <div class="mine-results" id="mine-results" aria-live="polite"></div>
+        <div class="card-note">
+          <svg class="ico"><use href="#i-clock"/></svg>
+          <p>Free cancellation any time before the appointment starts.</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ========================== RECEPTIONIST ========================= -->
+  <section class="shell section" data-panel="reception" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span> Front desk</p>
+        <h1>Reception</h1>
+        <p class="lede">Every booking made in this browser, one screen, newest days first.</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="reset-demo">Reset demo data</button>
+    </div>
+
+    <div class="stat-grid" id="stat-grid"></div>
+
+    <div class="card table-card">
+      <div class="toolbar">
+        <div class="segmented" id="day-filter" role="group" aria-label="Filter by day">
+          <button type="button" data-day="today" class="is-active">Today</button>
+          <button type="button" data-day="tomorrow">Tomorrow</button>
+          <button type="button" data-day="all">All days</button>
+        </div>
+        <label class="field field--inline">
+          <span>Date</span>
+          <input id="filter-date" type="date">
+        </label>
+        <label class="field field--inline">
+          <span>Doctor</span>
+          <select id="filter-doctor"></select>
+        </label>
+        <span class="count-pill" id="count-pill">0 appointments</span>
+      </div>
+      <div class="table-wrap" id="table-wrap"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark--sm"><svg><use href="#i-cross"/></svg></span>
+      <span>Al Noor Clinic</span>
+    </div>
+    <p>Static demo. Appointments live in this browser's localStorage and never leave the device.</p>
+  </div>
+</footer>
+
+<dialog id="confirm-dialog" class="modal">
+  <form method="dialog" class="modal-inner">
+    <h2 id="confirm-title">Cancel this appointment?</h2>
+    <p id="confirm-text">This frees the slot for someone else.</p>
+    <div class="modal-actions">
+      <button value="keep" class="btn btn-ghost">Keep it</button>
+      <button value="cancel" class="btn btn-danger" id="confirm-ok">Yes, cancel it</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
