@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Al Noor Clinic — Book an appointment</title>
-<meta name="description" content="Book, look up and cancel clinic appointments in a single page. A static demo that keeps its data in the browser.">
+<meta name="description" content="Book, look up and review clinic appointments in a single page. A static demo that keeps its data in this browser.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Cpath d='M16 9.5v13M9.5 16h13' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -20,6 +20,8 @@
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.4" y="5.4" width="17.2" height="15" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 10.2h17.2M8.4 3.6v3.6M15.6 3.6v3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.6 21 19.4H3L12 3.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.4v4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.05" fill="currentColor"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c4.2-4.4 6.4-7.7 6.4-10.4A6.4 6.4 0 0 0 5.6 10.6C5.6 13.3 7.8 16.6 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.4" r="2.3" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.4 3.8 7.8 20.2M16.2 3.8 14.6 20.2M4.2 8.6h16M3.6 15.4h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.05" fill="currentColor"/></symbol>
 </svg>
 
 <a class="skip-link" href="#book">Skip to the booking form</a>
@@ -45,6 +47,17 @@
   </div>
 </header>
 
+<div class="demo-banner" id="demo-banner">
+  <div class="shell demo-banner-inner">
+    <svg class="ico"><use href="#i-info"/></svg>
+    <p>
+      <strong>Educational demo.</strong> Do not enter real patient or medical information.
+      Appointments are saved in this browser on this device only, so they do not appear on another
+      device or in another browser, and they are lost if this browser's site data is cleared.
+    </p>
+  </div>
+</div>
+
 <main id="top">
 
   <!-- ============================ PATIENT ============================ -->
@@ -53,13 +66,13 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> Open today · 9:00 AM to 5:00 PM</p>
         <h1>See a doctor <em>without</em> the phone call.</h1>
-        <p class="lede">Pick a specialist, pick a half-hour slot, and you are done. The front desk sees the same booking the moment you make it.</p>
+        <p class="lede">Pick a specialist, take the next opening or choose your own half-hour slot, and you are done. You get an appointment number on the spot.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#book">Book an appointment</a>
           <a class="btn btn-ghost btn-lg" href="#mine">Find my appointment</a>
         </div>
         <dl class="hero-stats">
-          <div><dt>Specialists</dt><dd id="stat-doctors">3</dd></div>
+          <div><dt>Specialists</dt><dd id="stat-doctors">4</dd></div>
           <div><dt>Slots a day</dt><dd id="stat-slots">16</dd></div>
           <div><dt>Time to book</dt><dd>30 sec</dd></div>
         </dl>
@@ -85,7 +98,15 @@
       <div class="card book-card" id="book">
         <div class="card-head">
           <h2>Book an appointment</h2>
-          <p>Who you are, who you see, and when. That is all it takes.</p>
+          <p>Your name and phone, a doctor, and a time. That is all it takes.</p>
+        </div>
+
+        <div id="storage-warning" class="alert alert--error" role="alert" hidden>
+          <svg class="ico"><use href="#i-alert"/></svg>
+          <div>
+            <strong>This browser is blocking storage</strong>
+            <p id="storage-warning-text">Nothing can be saved here, so booking is turned off rather than showing a confirmation that would be lost.</p>
+          </div>
         </div>
 
         <div id="booking-alert" class="alert-slot" role="status" aria-live="polite"></div>
@@ -96,11 +117,13 @@
             <div class="field-row">
               <label class="field">
                 <span>Full name</span>
-                <input id="p-name" type="text" autocomplete="name" placeholder="Sara Hassan" required>
+                <input id="p-name" type="text" autocomplete="name" placeholder="Sara Hassan" aria-describedby="err-name">
+                <p class="field-error" id="err-name" role="alert"></p>
               </label>
               <label class="field">
                 <span>Phone number</span>
-                <input id="p-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+                <input id="p-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" aria-describedby="err-phone">
+                <p class="field-error" id="err-phone" role="alert"></p>
               </label>
             </div>
           </fieldset>
@@ -111,39 +134,59 @@
           </fieldset>
 
           <fieldset class="step">
-            <legend><span class="step-no">3</span> Pick a day and a time</legend>
-            <div class="date-row">
-              <label class="field field--date">
-                <span>Date</span>
-                <input id="p-date" type="date" required>
-              </label>
-              <div class="quick-days" id="quick-days" role="group" aria-label="Quick date">
-                <button type="button" data-offset="0">Today</button>
-                <button type="button" data-offset="1">Tomorrow</button>
-                <button type="button" data-offset="2">In 2 days</button>
+            <legend><span class="step-no">3</span> Pick a time</legend>
+
+            <div class="next-opening" id="next-opening">
+              <div class="no-body">
+                <p class="no-kicker">Next opening</p>
+                <p class="no-time" id="next-time">Choose a doctor first</p>
+                <p class="no-meta" id="next-meta">The earliest free time shows here once you pick a doctor.</p>
               </div>
+              <button type="button" class="btn btn-primary" id="take-next" disabled>Take this appointment</button>
             </div>
 
-            <div class="slot-head">
-              <span class="slot-label">Available times</span>
-              <span class="slot-hint" id="slot-hint">Pick a doctor and a date first</span>
+            <div class="other-head">
+              <p class="slot-label">Other times</p>
+              <button type="button" class="btn btn-ghost btn-sm" id="toggle-other" aria-expanded="false" aria-controls="other-panel">Choose a different time</button>
             </div>
-            <div class="slot-grid" id="slot-grid" role="group" aria-label="Time slot"></div>
-            <p class="legend">
-              <span><i class="dot dot--free"></i>Free</span>
-              <span><i class="dot dot--picked"></i>Selected</span>
-              <span><i class="dot dot--taken"></i>Already booked</span>
-            </p>
+
+            <div id="other-panel" hidden>
+              <div class="date-row">
+                <label class="field field--date">
+                  <span>Date</span>
+                  <input id="p-date" type="date">
+                </label>
+                <div class="quick-days" id="quick-days" role="group" aria-label="Quick date">
+                  <button type="button" data-offset="0">Today</button>
+                  <button type="button" data-offset="1">Tomorrow</button>
+                  <button type="button" data-offset="2">In 2 days</button>
+                </div>
+              </div>
+
+              <div class="slot-head">
+                <span class="slot-label">Available times</span>
+                <span class="slot-hint" id="slot-hint">Pick a doctor and a date first</span>
+              </div>
+              <div class="slot-grid" id="slot-grid" role="group" aria-label="Time slot"></div>
+              <p class="legend">
+                <span><i class="dot dot--free"></i>Free</span>
+                <span><i class="dot dot--picked"></i>Selected</span>
+                <span><i class="dot dot--taken"></i>Already booked</span>
+                <span><i class="dot dot--past"></i>Already passed</span>
+              </p>
+              <p class="slot-conflict" id="slot-conflict" role="alert"></p>
+            </div>
+
+            <div class="chosen" id="chosen-summary" hidden>
+              <svg class="ico"><use href="#i-check"/></svg>
+              <p id="chosen-text"></p>
+              <button type="button" class="link-btn" id="chosen-clear">Change</button>
+            </div>
           </fieldset>
-
-          <label class="field">
-            <span>Reason for the visit <em>optional</em></span>
-            <textarea id="p-notes" rows="2" placeholder="Anything the doctor should know before you arrive"></textarea>
-          </label>
 
           <div class="form-foot">
             <button class="btn btn-primary btn-lg" type="submit" id="book-btn">Confirm booking</button>
-            <p class="fineprint">Stored in this browser only. This is a demo.</p>
+            <p class="fineprint">Saved in this browser only. This is an educational demo.</p>
           </div>
         </form>
       </div>
@@ -156,14 +199,14 @@
         <form id="lookup-form" class="lookup-form" novalidate>
           <label class="field">
             <span>Phone number</span>
-            <input id="lookup-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+            <input id="lookup-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
           </label>
           <button class="btn btn-dark" type="submit">Find</button>
         </form>
         <div class="mine-results" id="mine-results" aria-live="polite"></div>
         <div class="card-note">
           <svg class="ico"><use href="#i-clock"/></svg>
-          <p>Free cancellation any time before the appointment starts.</p>
+          <p>You can cancel from here any time before the appointment starts. Cancelling frees the slot.</p>
         </div>
       </aside>
 
@@ -176,9 +219,9 @@
       <div>
         <p class="eyebrow"><span class="pulse"></span> Front desk</p>
         <h1>Reception</h1>
-        <p class="lede">Every booking made in this browser, one screen, newest days first.</p>
+        <p class="lede">Every appointment saved in this browser, newest days first.</p>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="reset-demo">Reset demo data</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="clear-all">Clear all appointments</button>
     </div>
 
     <div class="stat-grid" id="stat-grid"></div>
@@ -186,9 +229,9 @@
     <div class="card table-card">
       <div class="toolbar">
         <div class="segmented" id="day-filter" role="group" aria-label="Filter by day">
-          <button type="button" data-day="today" class="is-active">Today</button>
+          <button type="button" data-day="all" class="is-active">All days</button>
+          <button type="button" data-day="today">Today</button>
           <button type="button" data-day="tomorrow">Tomorrow</button>
-          <button type="button" data-day="all">All days</button>
         </div>
         <label class="field field--inline">
           <span>Date</span>
@@ -212,7 +255,7 @@
       <span class="brand-mark brand-mark--sm"><svg><use href="#i-cross"/></svg></span>
       <span>Al Noor Clinic</span>
     </div>
-    <p>Static demo. Appointments live in this browser's localStorage and never leave the device.</p>
+    <p>Educational demo. Appointments live in this browser's localStorage and never leave the device. Do not enter real patient or medical information.</p>
   </div>
 </footer>
 
